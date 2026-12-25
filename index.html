@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab State Lotteries — Lohri &amp; Makar Sankranti Bumper 2027</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- QRCode.js client-side fallback library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* Festive Design Tokens */
+        :root {
+            --pb-maroon: #5a0b1b;
+            --pb-maroon-dark: #380510;
+            --pb-saffron: #ea580c;
+            --pb-gold: #f59e0b;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #fff9f2;
+            color: #1f1315;
+            overflow-x: hidden;
+        }
+        .pb-header-bg {
+            background: linear-gradient(90deg, #380510 0%, #5a0b1b 55%, #750e23 100%);
+        }
+        .royal-card {
+            background: linear-gradient(180deg, #2d0b4e 0%, #3d0f5e 45%, #23063b 100%);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+            50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+        }
+        .live-dot {
+            animation: pulseGlow 1.5s infinite;
+        }
+        .ticket-sold {
+            background: #eef2f6;
+            color: #94a3b8;
+            border: 1px dashed #cbd5e1;
+            position: relative;
+            cursor: not-allowed;
+        }
+        .sold-stamp {
+            border: 1.5px solid #dc2626;
+            color: #dc2626;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            padding: 1px 5px;
+            border-radius: 3px;
+            transform: rotate(-10deg);
+            background: rgba(255, 255, 255, 0.94);
+        }
+        /* Decorated Printable Ticket Slip */
+        .slip-container {
+            background: linear-gradient(135deg, #fffaf0 0%, #ffedd5 100%);
+            border: 3px solid #5a0b1b;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .slip-stub {
+            background: linear-gradient(180deg, #5a0b1b 0%, #7c1428 100%);
+            color: #fde68a;
+            border-right: 2px dashed #d97706;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #ticketSlipModal, #ticketSlipModal * { visibility: visible; }
+            #ticketSlipModal {
+                position: fixed;
+                inset: 0;
+                background: #ffffff !important;
+                padding: 12px !important;
+                display: flex !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="pb-28">
+
+    <!-- Action Toast Notification -->
+    <div id="toast" class="fixed top-20 right-4 z-[90] hidden bg-[#380510] text-amber-200 border border-amber-400/60 px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl transition-all"></div>
+
+    <!-- Live Social Proof Floating Toast -->
+    <div id="socialProofToast" class="fixed top-[68px] left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-sm bg-slate-900/95 text-white border border-amber-400/40 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center gap-3 transition-all duration-500">
+        <span class="w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </span>
+        <div class="min-w-0 flex-1 text-xs leading-tight">
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="bg-red-600 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">• LIVE</span>
+                <span class="text-slate-200">Ticket</span>
+                <span id="spTicket" class="bg-amber-300 text-slate-950 font-extrabold px-1.5 py-0.5 rounded">A-785852</span>
+                <span class="text-slate-200">booked</span>
+            </div>
+            <div id="spLocation" class="text-[11px] text-slate-300 mt-0.5 truncate">📍 Mumbai, Maharashtra • 12s ago</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 pb-header-bg border-b border-amber-400/40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 flex items-center justify-center shadow-md shrink-0">
+                    <span class="font-black text-[#5a0b1b] text-lg tracking-tighter">PB</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-amber-300 font-black text-sm sm:text-base leading-none tracking-wide truncate">
+                        PB STATE <span class="text-white font-extrabold">LOTTERIES</span>
+                    </div>
+                    <div class="text-amber-200/90 text-[11px] font-semibold mt-0.5 truncate">
+                        ਤੁਹਾਡੀ ਆਪਣੀ ਲਾਟਰੀ
+                    </div>
+                </div>
+            </a>
+            <button id="menuToggleBtn" type="button" aria-label="Toggle Menu" class="w-10 h-10 rounded-xl border border-amber-400/40 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+        <!-- Collapsible Navigation Menu -->
+        <nav id="mobileMenu" class="hidden bg-[#380510] border-t border-amber-400/20 px-4 py-3">
+            <div class="max-w-5xl mx-auto flex flex-wrap gap-2 text-xs font-bold">
+                <a href="#prizes" class="px-3 py-2 rounded-lg bg-white/10 text-amber-200 hover:bg-white/20">Prizes</a>
+                <a href="#offers" class="px-3 py-2 rounded-lg bg-white/10 text-amber-200 hover:bg-white/20">Special Offers</a>
+                <a href="#series-grid" class="px-3 py-2 rounded-lg bg-white/10 text-amber-200 hover:bg-white/20">Select Tickets</a>
+                <a href="#checkout" class="px-3 py-2 rounded-lg bg-amber-400 text-[#380510]">Checkout</a>
+                <a href="#daily-lottery" class="px-3 py-2 rounded-lg bg-blue-600 text-white">Daily ₹1 Crore</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-16 sm:pt-14 space-y-5">
+
+        <!-- 1. Hero & Live Persistent Countdown Timer -->
+        <section class="rounded-3xl bg-gradient-to-br from-[#5a0b1b] via-[#7c1428] to-[#ea580c] text-white p-5 sm:p-6 shadow-xl border border-amber-400/40 relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] font-black px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-red-500 live-dot"></span> LIVE DRAW BOOKING
+                </span>
+                <span class="text-amber-200 text-xs font-bold">Draw: 18 January 2027 • 06:00 PM IST</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-amber-300 leading-tight">
+                Lohri &amp; Makar Sankranti Bumper 2027
+            </h1>
+            <p class="text-orange-100 text-xs sm:text-sm mt-1">
+                Book genuine Punjab Lottery tickets online with instant digital slip &amp; Free Speed Post dispatch across India.
+            </p>
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 mt-4">
+                <div class="bg-black/30 border border-amber-400/35 rounded-2xl py-3 px-2 text-center">
+                    <div id="cdDays" class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums">00</div>
+                    <div class="text-[10px] sm:text-xs text-orange-100 font-semibold mt-0.5">Days</div>
+                </div>
+                <div class="bg-black/30 border border-amber-400/35 rounded-2xl py-3 px-2 text-center">
+                    <div id="cdHours" class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums">00</div>
+                    <div class="text-[10px] sm:text-xs text-orange-100 font-semibold mt-0.5">Hours</div>
+                </div>
+                <div class="bg-black/30 border border-amber-400/35 rounded-2xl py-3 px-2 text-center">
+                    <div id="cdMinutes" class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums">00</div>
+                    <div class="text-[10px] sm:text-xs text-orange-100 font-semibold mt-0.5">Minutes</div>
+                </div>
+                <div class="bg-black/30 border border-amber-400/35 rounded-2xl py-3 px-2 text-center">
+                    <div id="cdSeconds" class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums">00</div>
+                    <div class="text-[10px] sm:text-xs text-orange-100 font-semibold mt-0.5">Seconds</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Royal Prize Highlights Card -->
+        <section id="prizes" class="royal-card text-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-amber-400/60">
+            <div class="text-center mb-4">
+                <span class="inline-block bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+                    TOTAL BOOKINGS <span class="text-white font-black ml-1">4,058+</span>
+                </span>
+                <h2 class="text-xl sm:text-2xl font-black leading-snug">
+                    Punjab Lottery Dear Lohri Makar Sankranti Bumper 2027
+                </h2>
+                <div class="mt-3 flex flex-wrap justify-center gap-4 text-xs border-y border-white/15 py-2.5">
+                    <div>
+                        <div class="text-amber-300 text-[10px] font-bold uppercase tracking-wider">Draw Date</div>
+                        <div class="font-extrabold text-sm">18 January, 2027</div>
+                    </div>
+                    <div class="hidden sm:block w-px bg-white/20"></div>
+                    <div>
+                        <div class="text-amber-300 text-[10px] font-bold uppercase tracking-wider">Draw Time</div>
+                        <div class="font-extrabold text-sm">06:00 PM IST</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="flex justify-between text-[10px] font-bold text-purple-200/80 uppercase tracking-wider px-3">
+                    <span>Rank &amp; Prize Tier</span>
+                    <span>Winners</span>
+                    <span>Amount</span>
+                </div>
+                <div class="flex items-center justify-between bg-gradient-to-r from-pink-600 to-rose-600 border border-amber-300 rounded-2xl px-4 py-3 shadow-lg">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full border-2 border-amber-300 flex items-center justify-center font-black text-xs bg-black/20">1</span>
+                        <span class="font-black text-sm sm:text-base">First Prize</span>
+                    </div>
+                    <span class="bg-black/20 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">1</span>
+                    <span class="font-black text-amber-200 text-base sm:text-lg">₹10 Crore</span>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center font-bold text-xs">2</span>
+                        <span class="font-bold text-sm">Second Prize</span>
+                    </div>
+                    <span class="bg-white/10 text-purple-100 text-xs font-bold px-2.5 py-0.5 rounded-full">1</span>
+                    <span class="font-black text-amber-300 text-sm sm:text-base">₹1 Crore</span>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center font-bold text-xs">3</span>
+                        <span class="font-bold text-sm">Third Prize</span>
+                    </div>
+                    <span class="bg-white/10 text-purple-100 text-xs font-bold px-2.5 py-0.5 rounded-full">1</span>
+                    <span class="font-black text-amber-300 text-sm sm:text-base">₹50 Lakh</span>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center font-bold text-xs">4</span>
+                        <span class="font-bold text-sm">Fourth Prize</span>
+                    </div>
+                    <span class="bg-white/10 text-purple-100 text-xs font-bold px-2.5 py-0.5 rounded-full">10</span>
+                    <span class="font-black text-amber-300 text-sm sm:text-base">₹10,00,000</span>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center font-bold text-xs">5</span>
+                        <span class="font-bold text-sm">Fifth Prize</span>
+                    </div>
+                    <span class="bg-white/10 text-purple-100 text-xs font-bold px-2.5 py-0.5 rounded-full">10</span>
+                    <span class="font-black text-amber-300 text-sm sm:text-base">₹5,00,000</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Special Offer Stepper Banner -->
+        <section id="offers" class="rounded-3xl bg-gradient-to-br from-[#380510] to-[#1f0309] text-white p-5 shadow-lg border border-amber-400/40">
+            <div class="inline-flex items-center gap-1.5 bg-amber-400 text-[#380510] text-[10px] font-black px-3 py-1 rounded-full mb-2.5">
+                🎁 SPECIAL OFFER: BUY 3 GET 1 FREE + 10% OFF!
+            </div>
+            <p class="text-sm sm:text-base font-extrabold leading-snug mb-3">
+                Select 2 or more tickets to unlock instant discount &amp; free bonus tickets!
+            </p>
+            <div class="bg-white text-slate-900 rounded-2xl p-4">
+                <div id="offerHeadline" class="text-center text-xs sm:text-sm font-extrabold text-amber-800 mb-3">
+                    Add 1 more ticket to unlock 10% OFF 🎁
+                </div>
+                <div class="relative flex items-center justify-between px-2">
+                    <div class="absolute left-6 right-6 top-4 h-1.5 bg-amber-100 rounded-full">
+                        <div id="offerProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 18%;"></div>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-8 h-8 rounded-full border-2 border-blue-500 bg-white text-blue-600 font-black text-sm flex items-center justify-center">2</div>
+                        <div class="text-[10px] font-bold text-slate-600 mt-1">2 Tickets</div>
+                        <div class="text-[10px] font-black text-blue-600">10% OFF</div>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-8 h-8 rounded-full border-2 border-orange-400 bg-white text-orange-600 font-black text-sm flex items-center justify-center">3</div>
+                        <div class="text-[10px] font-bold text-slate-600 mt-1">3 Tickets</div>
+                        <div class="text-[10px] font-black text-rose-600">1 FREE</div>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-8 h-8 rounded-full border-2 border-emerald-500 bg-white text-emerald-600 font-black text-sm flex items-center justify-center">4</div>
+                        <div class="text-[10px] font-bold text-slate-600 mt-1">4 Tickets</div>
+                        <div class="text-[10px] font-black text-emerald-600">2 FREE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Ticket Grid (100 Unique Tickets: 50 ₹500 A-Series + 50 ₹200 D-Series) -->
+        <section id="series-grid" class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-amber-200">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-sm sm:text-base font-black text-slate-900 uppercase tracking-wide flex items-center gap-2">
+                    <span class="grid grid-cols-3 gap-0.5 w-4 h-4 shrink-0">
+                        <span class="bg-amber-500 rounded-[1px]"></span><span class="bg-amber-500 rounded-[1px]"></span><span class="bg-amber-500 rounded-[1px]"></span>
+                        <span class="bg-amber-500 rounded-[1px]"></span><span class="bg-amber-500 rounded-[1px]"></span><span class="bg-amber-500 rounded-[1px]"></span>
+                        <span class="bg-amber-500 rounded-[1px]"></span><span class="bg-amber-500 rounded-[1px]"></span><span class="bg-amber-500 rounded-[1px]"></span>
+                    </span>
+                    Select Your Series Numbers
+                </h2>
+                <span class="inline-flex items-center gap-1 bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md">
+                    • LIVE
+                </span>
+            </div>
+
+            <!-- Color Legend -->
+            <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600 mb-3">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>Available</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-600"></span>Popular</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Hot Pick</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span>Selected</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 border border-slate-300"></span>Sold</span>
+            </div>
+
+            <!-- Working Filter Tabs -->
+            <div id="ticketFilterTabs" class="flex flex-wrap gap-2 mb-3.5">
+                <button type="button" data-filter="all" class="js-ticket-filter px-3.5 py-2 rounded-xl text-xs font-black bg-[#5a0b1b] text-amber-300 shadow-sm transition">
+                    All (100)
+                </button>
+                <button type="button" data-filter="500" class="js-ticket-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    ₹500 Tickets (50)
+                </button>
+                <button type="button" data-filter="200" class="js-ticket-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    ₹200 Tickets (50)
+                </button>
+            </div>
+
+            <!-- Scrollable 100-Ticket Grid -->
+            <div id="bumperTicketsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 sm:gap-2.5 max-h-[540px] overflow-y-auto pr-1 pb-1"></div>
+        </section>
+
+        <!-- 5. Two-Step Checkout Flow -->
+        <section id="checkout" class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-amber-200">
+            <!-- Step Progress -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <button type="button" id="stepTab1" class="text-left">
+                    <div id="stepLabel1" class="text-xs font-extrabold text-emerald-700 mb-1.5">1. Booking Details</div>
+                    <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                        <div class="h-full bg-emerald-500 w-full"></div>
+                    </div>
+                </button>
+                <button type="button" id="stepTab2" class="text-left">
+                    <div id="stepLabel2" class="text-xs font-bold text-slate-400 mb-1.5">2. Review &amp; Pay</div>
+                    <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                        <div id="stepBar2" class="h-full bg-blue-600 w-0 transition-all"></div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- STEP 1: Contact Details & Address -->
+            <div id="checkoutStep1" class="space-y-4">
+                <div class="bg-rose-50/80 p-1 rounded-full grid grid-cols-2 text-xs font-extrabold max-w-xs mx-auto">
+                    <button type="button" id="subTabContact" class="py-2 rounded-full bg-white text-slate-900 shadow-sm">Contact Details</button>
+                    <button type="button" id="subTabAddress" class="py-2 rounded-full text-slate-500">Address</button>
+                </div>
+
+                <div id="contactFormPanel" class="space-y-3">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900">Fill Your Details</h3>
+                        <p class="text-xs text-slate-500">Enter buyer details for ticket reservation.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-rose-800 mb-1">Full Name *</label>
+                        <input id="buyerName" type="text" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">10-Digit Mobile Number *</label>
+                        <input id="buyerMobile" type="tel" maxlength="10" placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email (optional)</label>
+                        <input id="buyerEmail" type="email" placeholder="Get your digital slip by email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm">
+                    </div>
+                    <button type="button" id="goToAddressBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5a0b1b] to-[#ea580c] text-white font-black text-sm shadow-lg">
+                        Continue to Address →
+                    </button>
+                </div>
+
+                <div id="addressFormPanel" class="hidden space-y-3">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900">Speed Post Delivery Address</h3>
+                        <p class="text-xs text-slate-500">Your printed ticket ships via India Post Speed Post.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">PIN Code *</label>
+                            <input id="buyerPin" type="text" maxlength="6" placeholder="141001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="button" id="pinLookupBtn" class="w-full py-2.5 rounded-xl bg-slate-900 text-amber-300 font-bold text-xs">
+                                Lookup PIN
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Full Address *</label>
+                        <input id="buyerAddress" type="text" placeholder="House No, Street, Landmark" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">City / State *</label>
+                        <input id="buyerCityState" type="text" placeholder="Ludhiana, Punjab" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm">
+                    </div>
+                    <button type="button" id="goToReviewBtn" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-lg">
+                        Review &amp; Pay →
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Review & Pay -->
+            <div id="checkoutStep2" class="hidden space-y-4">
+                <h3 class="text-xl font-black text-slate-900">Complete your booking</h3>
+
+                <!-- 15-min Hold Timer & Free Speed Post SVG Badge -->
+                <div class="flex flex-wrap gap-2.5">
+                    <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-2 rounded-xl text-xs font-black">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                        <span id="checkoutHoldTimer" class="tabular-nums">15:00</span> left
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-xl text-xs font-black">
+                        <svg class="w-10 h-6 shrink-0" viewBox="0 0 80 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Speed Post">
+                            <rect width="80" height="44" rx="6" fill="#dc2626"/>
+                            <path d="M10 15H68L62 21H10V15Z" fill="#facc15"/>
+                            <path d="M10 24H56L50 30H10V24Z" fill="#facc15"/>
+                            <path d="M52 12L71 22L52 32L57 22L52 12Z" fill="#fff"/>
+                        </svg>
+                        <span>Free Speed Post</span>
+                    </div>
+                </div>
+
+                <!-- Booking Ref -->
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                    <div class="text-xs sm:text-sm">
+                        <span class="text-slate-500">Booking ref</span>
+                        <strong id="bookingRefCode" class="text-slate-900 ml-1">PBL-2027-84349</strong>
+                    </div>
+                    <button type="button" id="copyRefBtn" class="text-blue-600 font-extrabold text-xs hover:underline">Copy</button>
+                </div>
+
+                <!-- Reserved Tickets Pills -->
+                <div id="reservedPillsRow" class="flex flex-wrap gap-2"></div>
+
+                <!-- Delivery Timeline -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+                    <div class="flex gap-3">
+                        <div class="flex flex-col items-center">
+                            <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">✓</div>
+                            <div class="w-0.5 h-full bg-emerald-300 mt-1"></div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-black text-slate-900">Today · Tickets reserved</div>
+                            <div class="text-xs text-slate-500">Complete your payment to confirm these ticket numbers in your name.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="flex flex-col items-center">
+                            <div class="w-7 h-7 rounded-full bg-white border-2 border-slate-300 text-slate-600 flex items-center justify-center shrink-0">🚚</div>
+                            <div class="w-0.5 h-full bg-slate-200 mt-1"></div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-black text-slate-900">Within 24–48 hours · Dispatched</div>
+                            <div class="text-xs text-slate-500">Your printed ticket ships by Speed Post to <span id="timelineCity" class="font-semibold text-slate-700">your address</span>.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="flex flex-col items-center">
+                            <div class="w-7 h-7 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-700 flex items-center justify-center shrink-0">★</div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-black text-slate-900">18 Jan 2027 · Official draw</div>
+                            <div class="text-xs text-slate-500">Draw takes place at 06:00 PM IST. 1st Prize ₹10 Crore.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-black text-slate-900 uppercase tracking-wide text-xs">Order Summary</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">✓ Verified Genuine</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600">Selected Tickets (<span id="sumCount">1</span>):</span>
+                        <span class="font-bold text-slate-900">₹<span id="sumBase">500</span></span>
+                    </div>
+                    <div id="sumDiscountRow" class="hidden flex justify-between text-emerald-700 font-bold">
+                        <span>Bundle Discount (10% OFF):</span>
+                        <span>- ₹<span id="sumDiscount">0</span></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600">Speed Post Delivery:</span>
+                        <span class="font-black text-emerald-700">FREE (₹0)</span>
+                    </div>
+                    <div class="border-t border-rose-200 pt-2 flex justify-between items-center">
+                        <span class="font-black text-slate-900">Total Payable:</span>
+                        <span class="text-xl font-black text-[#5a0b1b]">₹<span id="sumTotal">500</span></span>
+                    </div>
+                </div>
+
+                <!-- UPI Payment & QR Code Box -->
+                <div class="relative rounded-2xl border-2 border-slate-800 bg-white p-4 text-center shadow-sm space-y-3">
+                    <!-- Subtle Twitter/X Admin Toggle (4 taps within 1.5s + PIN 1122) -->
+                    <button id="adminTwitterToggle" type="button" aria-label="Twitter" class="absolute top-3 right-3 text-slate-300 hover:text-slate-400 p-1.5 rounded-full transition">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </button>
+
+                    <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-black px-3 py-1 rounded-full">
+                        Pay by QR / UPI
+                    </div>
+                    <p class="text-xs sm:text-sm font-black text-slate-900">
+                        Scan to Pay via UPI (GPay, PhonePe, Paytm, BHIM)
+                    </p>
+                    <div class="mx-auto w-60 max-w-full rounded-2xl bg-white p-2.5 border-2 border-slate-900 shadow-sm flex items-center justify-center min-h-[240px]">
+                        <img
+                            id="upiQrImage"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=upi%3A%2F%2Fpay%3Fpa%3Dbalvindra7%40fam%26pn%3DPunjab%2520State%2520Lotteries%26am%3D500%26cu%3DINR"
+                            alt="UPI QR Code for balvindra7@fam"
+                            class="w-56 h-56 rounded-xl bg-white object-contain block mx-auto"
+                        >
+                        <div id="upiQrFallback" class="hidden w-56 h-56 flex items-center justify-center mx-auto"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <span class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-xl">
+                            Amount: ₹<span id="qrAmountBadge">500</span>
+                        </span>
+                        <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5">
+                            <span class="text-[11px] font-bold text-slate-500">UPI ID:</span>
+                            <code class="text-xs sm:text-sm font-black text-slate-900">balvindra7@fam</code>
+                            <button type="button" id="copyUpiBtn" class="text-[11px] font-black text-blue-600 hover:underline">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Admin PIN Prompt (Appears after 4 taps) -->
+                    <div id="adminPinBox" class="hidden mt-3 pt-3 border-t border-dashed border-slate-300 space-y-2">
+                        <p class="text-[11px] font-black text-slate-700 uppercase tracking-wide">Enter Admin PIN</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-28 px-3 py-1.5 rounded-lg border border-slate-300 text-center text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <button type="button" id="adminPinSubmitBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-black">Unlock</button>
+                            <button type="button" id="adminPinCancelBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+                        </div>
+                        <p id="adminPinError" class="hidden text-[11px] font-bold text-rose-600">Incorrect PIN</p>
+                    </div>
+
+                    <!-- Hidden Admin QR Panel (Unlocked only with PIN 1122) -->
+                    <div id="adminQrPanel" class="hidden mt-3 pt-3 border-t border-dashed border-rose-300 space-y-2.5 bg-rose-50/50 rounded-xl p-3">
+                        <p class="text-[11px] font-black text-rose-800 uppercase tracking-wide">Admin Mode: Manage QR Code</p>
+                        <input id="customQrFileInput" type="file" accept="image/*" class="hidden">
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <button type="button" id="uploadQrBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition">
+                                Upload New QR
+                            </button>
+                            <button type="button" id="resetQrBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black px-3.5 py-2 rounded-xl transition">
+                                Reset Auto QR
+                            </button>
+                            <button type="button" id="adminHidePanelBtn" class="bg-rose-700 hover:bg-rose-800 text-white text-xs font-black px-3.5 py-2 rounded-xl transition">
+                                Hide / Lock
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UTR Input -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Enter 12-Digit UPI UTR / Reference No.</label>
+                    <input id="utrInput" type="text" placeholder="e.g. 435892014567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+                </div>
+
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" id="confirmPaymentBtn" class="flex-1 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-lg">
+                        Confirm Payment →
+                    </button>
+                    <button type="button" id="helpWaBtn" class="py-3.5 px-4 rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-800 font-black text-xs">
+                        Send on WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Separate Daily Lottery Section (Blue/Gold Theme) -->
+        <section id="daily-lottery" class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white p-5 sm:p-6 shadow-xl border-2 border-amber-400/50">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-500 live-dot"></span> DAILY DRAW • 09:00 PM IST
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-amber-300">Daily Lottery — ₹1 Crore Fixed Prize</h2>
+                    <p class="text-xs text-blue-200 mt-0.5">Unique DL-series tickets • ₹200 each</p>
+                </div>
+                <div class="bg-black/40 border border-amber-400/40 rounded-2xl px-4 py-2 text-center">
+                    <div class="text-[10px] text-blue-200 font-bold uppercase">Next 9 PM Draw</div>
+                    <div id="dailyCountdown" class="text-2xl font-black text-amber-300 tabular-nums font-mono">00:00:00</div>
+                </div>
+            </div>
+
+            <!-- Interactive Mini Ticket Picker (DL-90101 to DL-90120) -->
+            <div id="dailyTicketsGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5 mb-4"></div>
+
+            <!-- Dynamic Result Check Board -->
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-3.5 flex flex-wrap gap-2 items-center">
+                <input id="dailyCheckInput" type="text" placeholder="Enter ticket no. (e.g. DL-90112)" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold focus:outline-none">
+                <button type="button" id="dailyCheckBtn" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">Check Result</button>
+                <div id="dailyCheckResult" class="w-full text-xs font-bold text-amber-200 mt-1">Today's Winning Number: DL-90112 (₹1 Crore Fixed)</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="rounded-3xl pb-header-bg text-white p-5 sm:p-6 shadow-xl border border-amber-400/30 space-y-4">
+            <div class="bg-white/5 border border-amber-400/20 rounded-2xl p-4 space-y-2.5">
+                <h3 class="text-lg font-black text-amber-300">Book Genuine Punjab Lottery Tickets Online</h3>
+                <p class="text-xs text-orange-100/90">Instant booking slip, automatic PIN-code lookup &amp; Speed Post dispatch across India.</p>
+                <div class="flex flex-wrap gap-2.5">
+                    <a href="#daily-lottery" class="px-4 py-2 rounded-xl bg-amber-400 text-[#380510] font-black text-xs">Check Results</a>
+                    <a href="#series-grid" class="px-4 py-2 rounded-xl bg-white/15 border border-white/20 text-white font-black text-xs">Active Schemes</a>
+                </div>
+            </div>
+            <div class="text-[11px] text-orange-200/80 text-center">
+                Punjab State Lotteries Portal • Helpline WhatsApp: +91 98765 43210 • 18+ Responsible Play
+            </div>
+        </footer>
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-6px_24px_rgba(0,0,0,0.08)]">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div>
+                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Payable</div>
+                <div class="text-xl font-black text-emerald-700 leading-none">₹<span id="stickyTotal">500</span></div>
+            </div>
+            <button type="button" id="stickyActionBtn" class="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm shadow-lg transition">
+                PROCEED TO PAY →
+            </button>
+        </div>
+    </div>
+
+    <!-- Printable Decorated Digital Ticket Slip Modal -->
+    <div id="ticketSlipModal" class="fixed inset-0 z-[80] hidden bg-black/75 items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-5 space-y-4 my-auto shadow-2xl">
+            <div class="flex items-center justify-between no-print">
+                <h3 class="text-base font-black text-[#5a0b1b]">Official Digital Ticket Slip</h3>
+                <button type="button" id="closeSlipModal" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Close</button>
+            </div>
+
+            <div class="slip-container grid grid-cols-1 sm:grid-cols-12 shadow-lg">
+                <!-- Tear-Off Stub -->
+                <div class="slip-stub sm:col-span-4 p-4 flex flex-col justify-between text-center gap-3">
+                    <div>
+                        <div class="text-xs font-black tracking-widest uppercase">Punjab Lottery</div>
+                        <div class="text-[10px] text-amber-200/90 mt-0.5">Counterfoil Stub</div>
+                    </div>
+                    <div class="space-y-2 border-y border-amber-300/30 py-3">
+                        <div>
+                            <div class="text-[9px] uppercase text-amber-200/70">Receipt No.</div>
+                            <div id="slipStubRef" class="text-xs font-black text-white">PBL-2027-84349</div>
+                        </div>
+                        <div>
+                            <div class="text-[9px] uppercase text-amber-200/70">Ticket No.</div>
+                            <div id="slipStubTickets" class="text-xs font-black text-white break-words">A-451001</div>
+                        </div>
+                        <div>
+                            <div class="text-[9px] uppercase text-amber-200/70">Amount</div>
+                            <div id="slipStubAmount" class="text-sm font-black text-amber-300">₹500</div>
+                        </div>
+                    </div>
+                    <div class="text-[10px] font-bold">UPI: balvindra7@fam</div>
+                </div>
+
+                <!-- Main Ticket -->
+                <div class="sm:col-span-8 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2 border-b-2 border-amber-500/40 pb-2.5">
+                        <div>
+                            <div class="text-lg font-black text-[#5a0b1b] leading-none">PUNJAB STATE LOTTERIES</div>
+                            <div class="text-xs font-bold text-orange-700 mt-1">Lohri &amp; Makar Sankranti Bumper 2027</div>
+                        </div>
+                        <span class="bg-[#5a0b1b] text-amber-300 text-[10px] font-black px-2 py-1 rounded-md shrink-0">VERIFIED</span>
+                    </div>
+
+                    <div class="bg-white/90 border-2 border-[#5a0b1b] rounded-xl p-3 text-center">
+                        <div class="text-[10px] font-bold text-slate-500 uppercase">Reserved Ticket Number(s)</div>
+                        <div id="slipMainTickets" class="text-xl font-black text-[#5a0b1b] tracking-wider mt-0.5 break-words">A-451001</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-amber-50 rounded-lg p-2 border border-amber-200">
+                            <div class="text-[9px] font-bold text-slate-500 uppercase">Buyer Name</div>
+                            <div id="slipBuyerName" class="font-black text-slate-900 truncate">Valued Customer</div>
+                        </div>
+                        <div class="bg-amber-50 rounded-lg p-2 border border-amber-200">
+                            <div class="text-[9px] font-bold text-slate-500 uppercase">Draw Date</div>
+                            <div class="font-black text-slate-900">18 Jan 2027, 6 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] font-bold text-center bg-gradient-to-r from-[#5a0b1b] to-orange-700 text-amber-200 rounded-lg py-1.5 px-2">
+                        1st Prize: ₹10 Crore • 2nd: ₹1 Crore • 3rd: ₹50 Lakh
+                    </div>
+
+                    <div class="flex items-center justify-between text-[10px] font-bold text-slate-600 pt-1">
+                        <span>UPI: <strong class="text-slate-900">balvindra7@fam</strong></span>
+                        <span>Dispatch: Free Speed Post</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 no-print">
+                <button type="button" id="printSlipBtn" class="flex-1 py-2.5 rounded-xl bg-[#5a0b1b] text-amber-300 font-black text-xs">Print / Save PDF</button>
+                <button type="button" id="sendSlipWaBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs">Send Receipt on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =========================================================
+            // Ticket Inventory (100 Bumper Tickets + 20 Daily Tickets)
+            // =========================================================
+            const BUMPER_TICKETS = [];
+            const SOLD_500 = new Set([4, 11, 18, 25, 33, 41, 47]);
+            const SOLD_200 = new Set([3, 12, 19, 28, 36, 44]);
+            const TONES = ["green", "green", "yellow", "red", "green"];
+
+            for (let i = 1; i <= 50; i++) {
+                const isSold = SOLD_500.has(i);
+                BUMPER_TICKETS.push({
+                    id: "A-" + (451000 + i),
+                    price: 500,
+                    status: isSold ? "sold" : "available",
+                    tone: isSold ? "sold" : TONES[i % TONES.length]
+                });
+            }
+
+            for (let i = 1; i <= 50; i++) {
+                const isSold = SOLD_200.has(i);
+                BUMPER_TICKETS.push({
+                    id: "D-" + (200100 + i),
+                    price: 200,
+                    status: isSold ? "sold" : "available",
+                    tone: isSold ? "sold" : TONES[(i + 2) % TONES.length]
+                });
+            }
+
+            const DAILY_TICKETS = [];
+            for (let i = 1; i <= 20; i++) {
+                DAILY_TICKETS.push({
+                    id: "DL-" + (90100 + i),
+                    price: 200
+                });
+            }
+
+            const ALL_MAP = new Map();
+            BUMPER_TICKETS.forEach(function (t) { if (t.status !== "sold") ALL_MAP.set(t.id, t); });
+            DAILY_TICKETS.forEach(function (t) { ALL_MAP.set(t.id, t); });
+
+            const selected = new Map();
+            if (ALL_MAP.has("A-451001")) {
+                selected.set("A-451001", ALL_MAP.get("A-451001"));
+            }
+
+            let activeFilter = "all";
+            let currentStep = 1;
+            let holdSeconds = 15 * 60;
+            const BOOKING_REF = "PBL-2027-84349";
+            const CUSTOM_QR_KEY = "punjab_lottery_custom_qr";
+
+            // =========================================================
+            // Helpers
+            // =========================================================
+            function showToast(msg) {
+                const el = document.getElementById("toast");
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.remove("hidden");
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(function () {
+                    el.classList.add("hidden");
+                }, 2200);
+            }
+
+            function copyText(text, label) {
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    showToast((label || "Copied") + ": " + text);
+                } catch (err) {
+                    showToast("Copied: " + text);
+                }
+            }
+
+            function getToneClasses(tone, isSel) {
+                if (isSel) return "bg-blue-600 text-white border-2 border-blue-900 shadow-md scale-[1.02]";
+                if (tone === "red") return "bg-red-600 text-white border border-red-700 hover:brightness-110";
+                if (tone === "yellow") return "bg-amber-400 text-slate-950 border border-amber-500 hover:brightness-105";
+                return "bg-emerald-600 text-white border border-emerald-700 hover:brightness-110";
+            }
+
+            // =========================================================
+            // Render Bumper Tickets (Filterable)
+            // =========================================================
+            window.renderBumperTickets = function (filter) {
+                if (filter) activeFilter = filter;
+                const grid = document.getElementById("bumperTicketsGrid");
+                if (!grid) return;
+
+                const list = BUMPER_TICKETS.filter(function (t) {
+                    if (activeFilter === "500") return t.price === 500;
+                    if (activeFilter === "200") return t.price === 200;
+                    return true;
+                });
+
+                grid.innerHTML = list.map(function (t) {
+                    const isSel = selected.has(t.id);
+                    const badgeClass = t.status === "sold"
+                        ? "bg-slate-200 text-slate-400"
+                        : (isSel ? "bg-white/25 text-white" : (t.tone === "yellow" ? "bg-black/10 text-slate-900" : "bg-black/20 text-white"));
+                    const priceBadge = '<span class="mt-1 inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ' + badgeClass + '">₹' + t.price + '</span>';
+
+                    if (t.status === "sold") {
+                        return (
+                            '<div class="ticket-sold rounded-xl py-2.5 px-2 text-center select-none flex flex-col items-center justify-center">' +
+                                '<span class="text-xs font-bold opacity-40">' + t.id + '</span>' +
+                                priceBadge +
+                                '<span class="sold-stamp absolute inset-0 m-auto w-fit h-fit">SOLD</span>' +
+                            '</div>'
+                        );
+                    }
+                    return (
+                        '<button type="button" data-ticket-id="' + t.id + '" class="js-toggle-ticket rounded-xl py-2.5 px-2 flex flex-col items-center justify-center transition ' + getToneClasses(t.tone, isSel) + '">' +
+                            '<span class="text-xs sm:text-sm font-black leading-tight">' + t.id + '</span>' +
+                            priceBadge +
+                        '</button>'
+                    );
+                }).join("");
+            };
+
+            // =========================================================
+            // Render Daily Tickets (DL-90101 to DL-90120)
+            // =========================================================
+            window.renderDailyTickets = function () {
+                const grid = document.getElementById("dailyTicketsGrid");
+                if (!grid) return;
+                grid.innerHTML = DAILY_TICKETS.map(function (t) {
+                    const isSel = selected.has(t.id);
+                    return (
+                        '<button type="button" data-ticket-id="' + t.id + '" class="js-toggle-ticket rounded-xl py-2.5 px-2 flex flex-col items-center justify-center transition ' + (isSel ? "bg-amber-400 text-slate-950 border-2 border-white shadow-lg" : "bg-white/10 hover:bg-white/20 text-white border border-amber-300/40") + '">' +
+                            '<span class="text-xs sm:text-sm font-black leading-tight">' + t.id + '</span>' +
+                            '<span class="mt-1 inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ' + (isSel ? "bg-black/15 text-slate-900" : "bg-black/30 text-amber-200") + '">₹' + t.price + '</span>' +
+                        '</button>'
+                    );
+                }).join("");
+            };
+
+            // =========================================================
+            // Cart Totals, Offer Stepper & Dynamic QR
+            // =========================================================
+            function getCustomQr() {
+                try { return localStorage.getItem(CUSTOM_QR_KEY) || ""; }
+                catch (err) { return ""; }
+            }
+
+            function renderClientQrFallback(payload) {
+                const qrImg = document.getElementById("upiQrImage");
+                const qrFb = document.getElementById("upiQrFallback");
+                if (!qrImg || !qrFb) return;
+                qrImg.classList.add("hidden");
+                qrFb.classList.remove("hidden");
+                qrFb.innerHTML = "";
+                if (typeof QRCode === "function") {
+                    new QRCode(qrFb, {
+                        text: payload,
+                        width: 210,
+                        height: 210,
+                        colorDark: "#0f172a",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+            }
+
+            function updateQr(amount) {
+                const qrImg = document.getElementById("upiQrImage");
+                const qrFb = document.getElementById("upiQrFallback");
+                const resetBtn = document.getElementById("resetQrBtn");
+                const amtBadge = document.getElementById("qrAmountBadge");
+                const payAmt = amount > 0 ? amount : 500;
+                if (amtBadge) amtBadge.textContent = String(payAmt);
+                if (!qrImg) return;
+
+                const saved = getCustomQr();
+                if (saved) {
+                    qrImg.onerror = null;
+                    qrImg.src = saved;
+                    qrImg.classList.remove("hidden");
+                    if (qrFb) qrFb.classList.add("hidden");
+                    if (resetBtn) resetBtn.classList.remove("hidden");
+                    return;
+                }
+
+                if (resetBtn) resetBtn.classList.add("hidden");
+                const payload = "upi://pay?pa=balvindra7@fam&pn=Punjab%20State%20Lotteries&am=" + payAmt + "&cu=INR";
+                qrImg.onerror = function () { renderClientQrFallback(payload); };
+                qrImg.onload = function () {
+                    if (qrFb) qrFb.classList.add("hidden");
+                    qrImg.classList.remove("hidden");
+                };
+                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=" + encodeURIComponent(payload);
+            }
+
+            window.initQR = function () {
+                const toggleBtn = document.getElementById("adminTwitterToggle");
+                const pinBox = document.getElementById("adminPinBox");
+                const pinInput = document.getElementById("adminPinInput");
+                const pinSubmitBtn = document.getElementById("adminPinSubmitBtn");
+                const pinCancelBtn = document.getElementById("adminPinCancelBtn");
+                const pinError = document.getElementById("adminPinError");
+                const adminPanel = document.getElementById("adminQrPanel");
+                const uploadBtn = document.getElementById("uploadQrBtn");
+                const fileInput = document.getElementById("customQrFileInput");
+                const resetBtn = document.getElementById("resetQrBtn");
+                const hideBtn = document.getElementById("adminHidePanelBtn");
+
+                const ADMIN_PIN = "1122";
+                let tapCount = 0;
+                let tapTimer = null;
+
+                function hideAllAdminUI() {
+                    if (pinBox) pinBox.classList.add("hidden");
+                    if (adminPanel) adminPanel.classList.add("hidden");
+                    if (pinError) pinError.classList.add("hidden");
+                    if (pinInput) pinInput.value = "";
+                }
+
+                // 4 taps within 1.5 seconds reveals the Admin PIN prompt
+                if (toggleBtn) {
+                    toggleBtn.addEventListener("click", function () {
+                        tapCount += 1;
+                        clearTimeout(tapTimer);
+                        tapTimer = setTimeout(function () { tapCount = 0; }, 1500);
+
+                        if (tapCount >= 4) {
+                            tapCount = 0;
+                            if (adminPanel && !adminPanel.classList.contains("hidden")) {
+                                hideAllAdminUI();
+                            } else if (pinBox) {
+                                pinBox.classList.remove("hidden");
+                                if (pinError) pinError.classList.add("hidden");
+                                if (pinInput) {
+                                    pinInput.value = "";
+                                    pinInput.focus();
+                                }
+                            }
+                        }
+                    });
+                }
+
+                function verifyAdminPin() {
+                    if (!pinInput) return;
+                    if (pinInput.value.trim() === ADMIN_PIN) {
+                        if (pinBox) pinBox.classList.add("hidden");
+                        if (pinError) pinError.classList.add("hidden");
+                        if (adminPanel) adminPanel.classList.remove("hidden");
+                        pinInput.value = "";
+                    } else {
+                        if (pinError) pinError.classList.remove("hidden");
+                        pinInput.value = "";
+                        pinInput.focus();
+                    }
+                }
+
+                if (pinSubmitBtn) pinSubmitBtn.addEventListener("click", verifyAdminPin);
+                if (pinInput) {
+                    pinInput.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter") {
+                            e.preventDefault();
+                            verifyAdminPin();
+                        }
+                    });
+                }
+                if (pinCancelBtn) pinCancelBtn.addEventListener("click", hideAllAdminUI);
+                if (hideBtn) hideBtn.addEventListener("click", hideAllAdminUI);
+
+                if (uploadBtn && fileInput) {
+                    uploadBtn.addEventListener("click", function () { fileInput.click(); });
+                    fileInput.addEventListener("change", function (e) {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = function (ev) {
+                            const dataUrl = ev.target && ev.target.result;
+                            if (typeof dataUrl === "string") {
+                                try { localStorage.setItem(CUSTOM_QR_KEY, dataUrl); } catch (err) {}
+                                updateQr(Number(document.getElementById("sumTotal").textContent) || 500);
+                                hideAllAdminUI();
+                                showToast("Admin: Custom QR updated!");
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                        fileInput.value = "";
+                    });
+                }
+
+                if (resetBtn) {
+                    resetBtn.addEventListener("click", function () {
+                        try { localStorage.removeItem(CUSTOM_QR_KEY); } catch (err) {}
+                        updateQr(Number(document.getElementById("sumTotal").textContent) || 500);
+                        hideAllAdminUI();
+                        showToast("Admin: Reset to Auto UPI QR");
+                    });
+                }
+
+                updateQr(Number(document.getElementById("sumTotal").textContent) || 500);
+            };
+
+            function updateTotals() {
+                const ids = Array.from(selected.keys());
+                let base = 0;
+                selected.forEach(function (t) { base += t.price; });
+                const count = ids.length;
+                const discount = count >= 2 ? Math.round(base * 0.10) : 0;
+                const total = Math.max(0, base - discount);
+
+                document.getElementById("stickyTotal").textContent = String(total);
+                document.getElementById("sumCount").textContent = String(count);
+                document.getElementById("sumBase").textContent = String(base);
+                document.getElementById("sumDiscount").textContent = String(discount);
+                document.getElementById("sumTotal").textContent = String(total);
+
+                const discRow = document.getElementById("sumDiscountRow");
+                if (discount > 0) discRow.classList.remove("hidden");
+                else discRow.classList.add("hidden");
+
+                // Offer stepper
+                const headline = document.getElementById("offerHeadline");
+                const bar = document.getElementById("offerProgressBar");
+                if (count === 0) { headline.textContent = "Select 2 tickets to unlock 10% OFF 🎁"; bar.style.width = "0%"; }
+                else if (count === 1) { headline.textContent = "Add 1 more ticket to unlock 10% OFF 🎁"; bar.style.width = "18%"; }
+                else if (count === 2) { headline.textContent = "10% OFF unlocked! Add 1 more for 1 FREE ticket 🎉"; bar.style.width = "50%"; }
+                else if (count === 3) { headline.textContent = "Buy 3 Get 1 FREE unlocked! Add 1 more for 2 FREE 🔥"; bar.style.width = "75%"; }
+                else { headline.textContent = "Max Bonus Unlocked: 10% OFF + 2 FREE Tickets! 👑"; bar.style.width = "100%"; }
+
+                // Reserved pills
+                const pills = document.getElementById("reservedPillsRow");
+                if (pills) {
+                    pills.innerHTML = count === 0
+                        ? '<span class="text-xs text-rose-600 font-bold">No tickets selected yet.</span>'
+                        : ids.map(function (id) {
+                            return '<span class="inline-flex items-center gap-1 bg-amber-100 border border-amber-300 text-slate-900 px-2.5 py-1 rounded-full text-xs font-black">🎫 ' + id + '</span>';
+                        }).join("");
+                }
+
+                updateQr(total);
+            }
+
+            // =========================================================
+            // Live Countdown Timers
+            // =========================================================
+            window.startCountdowns = function () {
+                const bumperTarget = new Date("2027-01-18T18:00:00+05:30").getTime();
+
+                function tick() {
+                    const nowMs = Date.now();
+                    const now = new Date(nowMs);
+
+                    // Bumper Draw Countdown
+                    const bDiff = Math.max(0, bumperTarget - nowMs);
+                    document.getElementById("cdDays").textContent = String(Math.floor(bDiff / 86400000)).padStart(2, "0");
+                    document.getElementById("cdHours").textContent = String(Math.floor((bDiff % 86400000) / 3600000)).padStart(2, "0");
+                    document.getElementById("cdMinutes").textContent = String(Math.floor((bDiff % 3600000) / 60000)).padStart(2, "0");
+                    document.getElementById("cdSeconds").textContent = String(Math.floor((bDiff % 60000) / 1000)).padStart(2, "0");
+
+                    // Daily 9 PM Draw Countdown
+                    const dTarget = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 21, 0, 0, 0);
+                    if (nowMs >= dTarget.getTime()) dTarget.setDate(dTarget.getDate() + 1);
+                    const dDiff = Math.max(0, dTarget.getTime() - nowMs);
+                    const dh = String(Math.floor(dDiff / 3600000)).padStart(2, "0");
+                    const dm = String(Math.floor((dDiff % 3600000) / 60000)).padStart(2, "0");
+                    const ds = String(Math.floor((dDiff % 60000) / 1000)).padStart(2, "0");
+                    document.getElementById("dailyCountdown").textContent = dh + ":" + dm + ":" + ds;
+
+                    // 15-min Checkout Hold Timer
+                    if (holdSeconds > 0) holdSeconds -= 1;
+                    const hm = String(Math.floor(holdSeconds / 60)).padStart(2, "0");
+                    const hs = String(holdSeconds % 60).padStart(2, "0");
+                    document.getElementById("checkoutHoldTimer").textContent = hm + ":" + hs;
+                }
+
+                tick();
+                setInterval(tick, 1000);
+            };
+
+            // =========================================================
+            // Social Proof Toast Rotator
+            // =========================================================
+            window.startSocialProofToast = function () {
+                const proofs = [
+                    { t: "A-785852", loc: "📍 Mumbai, Maharashtra • 12s ago" },
+                    { t: "A-451014", loc: "📍 Ludhiana, Punjab • 24s ago" },
+                    { t: "D-200108", loc: "📍 Jaipur, Rajasthan • 38s ago" },
+                    { t: "DL-90112", loc: "📍 Chandigarh • Just booked" }
+                ];
+                let idx = 0;
+                setInterval(function () {
+                    idx = (idx + 1) % proofs.length;
+                    document.getElementById("spTicket").textContent = proofs[idx].t;
+                    document.getElementById("spLocation").textContent = proofs[idx].loc;
+                }, 4500);
+            };
+
+            // =========================================================
+            // Checkout Step Navigation & Slip Modal
+            // =========================================================
+            function setCheckoutStep(step) {
+                currentStep = step;
+                const s1 = document.getElementById("checkoutStep1");
+                const s2 = document.getElementById("checkoutStep2");
+                const bar2 = document.getElementById("stepBar2");
+                const lbl2 = document.getElementById("stepLabel2");
+                const stickyBtn = document.getElementById("stickyActionBtn");
+
+                if (step === 1) {
+                    s1.classList.remove("hidden");
+                    s2.classList.add("hidden");
+                    bar2.style.width = "0%";
+                    lbl2.className = "text-xs font-bold text-slate-400 mb-1.5";
+                    stickyBtn.textContent = "PROCEED TO PAY →";
+                } else {
+                    s1.classList.add("hidden");
+                    s2.classList.remove("hidden");
+                    bar2.style.width = "100%";
+                    lbl2.className = "text-xs font-extrabold text-blue-700 mb-1.5";
+                    stickyBtn.textContent = "Confirm Payment";
+                    const city = document.getElementById("buyerCityState").value.trim();
+                    document.getElementById("timelineCity").textContent = city || "your address";
+                }
+            }
+
+            function openTicketSlip() {
+                if (selected.size === 0) {
+                    showToast("Please select at least 1 ticket");
+                    document.getElementById("series-grid").scrollIntoView({ behavior: "smooth" });
+                    return;
+                }
+                const ids = Array.from(selected.keys()).join(", ");
+                const buyer = document.getElementById("buyerName").value.trim() || "Valued Customer";
+                const total = document.getElementById("sumTotal").textContent;
+
+                document.getElementById("slipStubRef").textContent = BOOKING_REF;
+                document.getElementById("slipStubTickets").textContent = ids;
+                document.getElementById("slipMainTickets").textContent = ids;
+                document.getElementById("slipStubAmount").textContent = "₹" + total;
+                document.getElementById("slipBuyerName").textContent = buyer;
+
+                const modal = document.getElementById("ticketSlipModal");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+
+            function sendWhatsApp() {
+                const ids = Array.from(selected.keys()).join(", ") || "None";
+                const buyer = document.getElementById("buyerName").value.trim() || "Customer";
+                const total = document.getElementById("sumTotal").textContent;
+                const utr = document.getElementById("utrInput").value.trim() || "Pending";
+                const msg = "Punjab State Lotteries Booking\nRef: " + BOOKING_REF + "\nName: " + buyer + "\nTickets: " + ids + "\nTotal: ₹" + total + "\nUPI: balvindra7@fam\nUTR: " + utr;
+                window.open("https://wa.me/919876543210?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+            }
+
+            // =========================================================
+            // Global DOMContentLoaded Initialization
+            // =========================================================
+            document.addEventListener("DOMContentLoaded", function () {
+                // Delegate ticket selection & filter clicks
+                document.addEventListener("click", function (e) {
+                    const ticketBtn = e.target.closest(".js-toggle-ticket");
+                    if (ticketBtn) {
+                        const id = ticketBtn.getAttribute("data-ticket-id");
+                        if (ALL_MAP.has(id)) {
+                            if (selected.has(id)) { selected.delete(id); showToast("Removed " + id); }
+                            else { selected.set(id, ALL_MAP.get(id)); showToast("Selected " + id); }
+                            window.renderBumperTickets(activeFilter);
+                            window.renderDailyTickets();
+                            updateTotals();
+                        }
+                        return;
+                    }
+
+                    const filterBtn = e.target.closest(".js-ticket-filter");
+                    if (filterBtn) {
+                        const f = filterBtn.getAttribute("data-filter") || "all";
+                        document.querySelectorAll(".js-ticket-filter").forEach(function (el) {
+                            el.className = el.getAttribute("data-filter") === f
+                                ? "js-ticket-filter px-3.5 py-2 rounded-xl text-xs font-black bg-[#5a0b1b] text-amber-300 shadow-sm transition"
+                                : "js-ticket-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                        });
+                        window.renderBumperTickets(f);
+                    }
+                });
+
+                // Header mobile menu
+                document.getElementById("menuToggleBtn").addEventListener("click", function () {
+                    document.getElementById("mobileMenu").classList.toggle("hidden");
+                });
+
+                // Checkout tabs
+                document.getElementById("stepTab1").addEventListener("click", function () { setCheckoutStep(1); });
+                document.getElementById("stepTab2").addEventListener("click", function () { setCheckoutStep(2); });
+
+                const contactPanel = document.getElementById("contactFormPanel");
+                const addressPanel = document.getElementById("addressFormPanel");
+                const subContact = document.getElementById("subTabContact");
+                const subAddress = document.getElementById("subTabAddress");
+
+                function showAddress() {
+                    contactPanel.classList.add("hidden");
+                    addressPanel.classList.remove("hidden");
+                    subAddress.className = "py-2 rounded-full bg-white text-slate-900 shadow-sm";
+                    subContact.className = "py-2 rounded-full text-slate-500";
+                }
+                subContact.addEventListener("click", function () {
+                    addressPanel.classList.add("hidden");
+                    contactPanel.classList.remove("hidden");
+                    subContact.className = "py-2 rounded-full bg-white text-slate-900 shadow-sm";
+                    subAddress.className = "py-2 rounded-full text-slate-500";
+                });
+                subAddress.addEventListener("click", showAddress);
+                document.getElementById("goToAddressBtn").addEventListener("click", showAddress);
+                document.getElementById("goToReviewBtn").addEventListener("click", function () { setCheckoutStep(2); });
+
+                // PIN Lookup
+                document.getElementById("pinLookupBtn").addEventListener("click", function () {
+                    const pin = document.getElementById("buyerPin").value.trim();
+                    const pins = { "141001": "Ludhiana, Punjab", "160001": "Chandigarh", "143001": "Amritsar, Punjab", "302001": "Jaipur, Rajasthan" };
+                    document.getElementById("buyerCityState").value = pins[pin] || "Punjab, India";
+                    showToast("PIN verified for Speed Post");
+                });
+
+                // Copy & Modal Buttons
+                document.getElementById("copyRefBtn").addEventListener("click", function () { copyText(BOOKING_REF, "Booking ref copied"); });
+                document.getElementById("copyUpiBtn").addEventListener("click", function () { copyText("balvindra7@fam", "UPI ID copied"); });
+                document.getElementById("confirmPaymentBtn").addEventListener("click", openTicketSlip);
+                document.getElementById("helpWaBtn").addEventListener("click", sendWhatsApp);
+                document.getElementById("sendSlipWaBtn").addEventListener("click", sendWhatsApp);
+                document.getElementById("printSlipBtn").addEventListener("click", function () { window.print(); });
+                document.getElementById("closeSlipModal").addEventListener("click", function () {
+                    const m = document.getElementById("ticketSlipModal");
+                    m.classList.add("hidden");
+                    m.classList.remove("flex");
+                });
+                document.getElementById("stickyActionBtn").addEventListener("click", function () {
+                    document.getElementById("checkout").scrollIntoView({ behavior: "smooth" });
+                    if (currentStep === 1) setCheckoutStep(2);
+                    else openTicketSlip();
+                });
+
+                // Daily Result Check Board
+                document.getElementById("dailyCheckBtn").addEventListener("click", function () {
+                    const val = document.getElementById("dailyCheckInput").value.trim().toUpperCase();
+                    const out = document.getElementById("dailyCheckResult");
+                    if (!val) out.textContent = "Please enter a DL-series ticket number.";
+                    else if (val === "DL-90112") out.textContent = "🎉 Congratulations! DL-90112 wins ₹1 Crore Fixed Prize!";
+                    else out.textContent = "No match for " + val + " in today's 9 PM top prize draw.";
+                });
+
+                // Required Startup Sequence
+                window.startCountdowns();
+                window.renderBumperTickets("all");
+                window.renderDailyTickets();
+                updateTotals();
+                window.startSocialProofToast();
+                window.initQR();
+            });
+        })();
+    </script>
+</body>
+</html>
