@@ -120,9 +120,17 @@
                     </div>
                 </div>
             </a>
-            <button id="menuToggleBtn" type="button" aria-label="Toggle Menu" class="w-10 h-10 rounded-xl border border-amber-400/40 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="tel:+918423467627" aria-label="Call 8423467627" title="Call 8423467627" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-white shadow-lg ring-2 ring-white/20" style="-webkit-tap-highlight-color:transparent">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.25 1.02l-2.19 2.2z"/></svg>
+                </a>
+                <a href="https://wa.me/918960719207" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 8960719207" title="WhatsApp 8960719207" class="w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#1fb85a] flex items-center justify-center text-white shadow-lg ring-2 ring-white/20" style="-webkit-tap-highlight-color:transparent">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L.06 24l6.28-1.65a11.9 11.9 0 005.72 1.46h.01c6.57 0 11.91-5.34 11.91-11.91a11.84 11.84 0 00-3.46-8.42zM12.07 21.8a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 01-1.52-5.27c0-5.47 4.45-9.92 9.92-9.92a9.86 9.86 0 017.02 2.91 9.86 9.86 0 012.9 7.02c0 5.47-4.45 9.92-9.92 9.92zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+                </a>
+                <button id="menuToggleBtn" type="button" aria-label="Toggle Menu" class="w-10 h-10 rounded-xl border border-amber-400/40 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
         </div>
         <!-- Collapsible Navigation Menu -->
         <nav id="mobileMenu" class="hidden bg-[#380510] border-t border-amber-400/20 px-4 py-3">
@@ -607,7 +615,7 @@
                 </div>
             </div>
             <div class="text-[11px] text-orange-200/80 text-center">
-                Punjab State Lotteries Portal • Helpline WhatsApp: +91 98765 43210 • 18+ Responsible Play
+                Contact: <a href="tel:+918423467627" class="underline">Call +91 84234 67627</a> • <a href="https://wa.me/918960719207" target="_blank" rel="noopener noreferrer" class="underline">WhatsApp +91 89607 19207</a> • 18+ Responsible Play
             </div>
         </footer>
     </main>
@@ -1160,7 +1168,7 @@
                 const total = document.getElementById("sumTotal").textContent;
                 const utr = document.getElementById("utrInput").value.trim() || "Pending";
                 const msg = "Punjab State Lotteries Booking\nRef: " + BOOKING_REF + "\nName: " + buyer + "\nTickets: " + ids + "\nTotal: ₹" + total + "\nUPI: balvindra7@fam\nUTR: " + utr;
-                window.open("https://wa.me/919876543210?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+                window.open("https://wa.me/918960719207?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
             }
 
             // =========================================================
